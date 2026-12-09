@@ -21,8 +21,10 @@ finish-args:
   # Necessary for VMProtect to function.
   - --allow=devel
 
-  # Discord Rich presence (other clients untested)
+  # Discord Rich presence (Flatpak and native Discord, other clients untested)
   - --filesystem=xdg-run/app/com.discordapp.Discord:create
+  # No :create, it would make a directory where native Discord puts its socket
+  - --filesystem=xdg-run/discord-ipc-0
 
   # Give access to Studio's screenshots and autosaves.
   # Flatpak currently has no support for custom XDG directories
